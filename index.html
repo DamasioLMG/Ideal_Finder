@@ -1,0 +1,54 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideal Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">
+<img src="assets/idealfinder_logo.png" alt="Logo Ideal Finder" class="logo-img">
+<h1>Ideal Finder</h1>
+</div>
+<button id="theme-toggle">🌙</button>
+</header>
+
+
+<nav>
+<ul>
+<li><a href="#">Games</a>
+<ul class="submenu">
+<li><a href="https://store.steampowered.com" target="_blank">Jogos Online</a></li>
+<li><a href="#" onclick="loadCategory('games')">Itens de Games</a></li>
+</ul>
+</li>
+<li><a href="#" onclick="loadCategory('casa')">Itens de Casa</a></li>
+<li><a href="#" onclick="loadCategory('moveis')">Móveis</a></li>
+<li><a href="#" onclick="loadCategory('eletronicos')">Eletrônicos</a></li>
+<li><a href="#" onclick="loadCategory('descontos')">Descontos</a></li>
+</ul>
+</nav>
+
+
+<main>
+<div class="search-container">
+<input type="text" id="search-input" placeholder="Encontre o que procura — do jeito ideal." />
+<button id="search-btn">Buscar</button>
+</div>
+
+
+<section id="results" class="results"></section>
+</main>
+
+
+<footer>
+<p>© 2025 Ideal Finder — Desenvolvido por Damasio</p>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>

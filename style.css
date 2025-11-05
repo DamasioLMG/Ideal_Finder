@@ -1,0 +1,98 @@
+// script.js
+
+// Alternar tema claro/escuro
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Verifica o tema salvo
+if (localStorage.getItem('theme') === 'light') {
+    body.classList.add('light-theme');
+    themeToggle.textContent = '☀️';
+}
+
+themeToggle.addEventListener('click', () => {
+    body.classList.toggle('light-theme');
+    const isLight = body.classList.contains('light-theme');
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+// Função para buscar produtos do Mercado Livre
+async function searchProducts(query) {
+    const resultsContainer = document.getElementById('results');
+    resultsContainer.innerHTML = '<p>Buscando produtos...</p>';
+
+    try {
+        const response = await fetch(`https://api.mercadolibre.com/sites/MLB/search?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        displayResults(data.results);
+    } catch (error) {
+        resultsContainer.innerHTML = '<p>Ocorreu um erro ao buscar os produtos.</p>';
+        console.error(error);
+    }
+}
+
+// Exibir resultados na tela
+function displayResults(products) {
+    const resultsContainer = document.getElementById('results');
+    resultsContainer.innerHTML = '';
+
+    if (!products || products.length === 0) {
+        resultsContainer.innerHTML = '<p>Nenhum produto encontrado.</p>';
+        return;
+    }
+
+    products.forEach(product => {
+        const item = document.createElement('div');
+        item.classList.add('result-item');
+
+        item.innerHTML = `
+            <img src="${product.thumbnail}" alt="${product.title}">
+            <h3>${product.title}</h3>
+            <p>R$ ${product.price.toFixed(2)}</p>
+            <a href="${product.permalink}" target="_blank">Ver produto</a>
+        `;
+
+        resultsContainer.appendChild(item);
+    });
+}
+
+// Evento do botão de busca
+document.getElementById('search-btn').addEventListener('click', () => {
+    const query = document.getElementById('search-input').value.trim();
+    if (query) {
+        searchProducts(query);
+    }
+});
+
+// Permitir busca com Enter
+document.getElementById('search-input').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        document.getElementById('search-btn').click();
+    }
+});
+
+// Função para carregar categorias específicas (ex: Itens de Games, Casa, etc)
+function loadCategory(category) {
+    let searchTerm = '';
+    switch (category) {
+        case 'games':
+            searchTerm = 'console gamer';
+            break;
+        case 'casa':
+            searchTerm = 'decoracao casa';
+            break;
+        case 'moveis':
+            searchTerm = 'moveis';
+            break;
+        case 'eletronicos':
+            searchTerm = 'eletronicos';
+            break;
+        case 'descontos':
+            searchTerm = 'ofertas';
+            break;
+    }
+    if (searchTerm) {
+        searchProducts(searchTerm);
+    }
+}
