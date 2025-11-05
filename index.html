@@ -2,53 +2,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ideal Finder</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ideal Finder</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Ícone do site (opcional, pode adicionar depois em assets/favicon.png) -->
+  <link rel="icon" type="image/png" href="./assets/idealfinder_logo.png" />
 </head>
 <body>
-<header>
-<div class="logo">
-<img src="assets/idealfinder_logo.png" alt="Logo Ideal Finder" class="logo-img">
-<h1>Ideal Finder</h1>
-</div>
-<button id="theme-toggle">🌙</button>
-</header>
+  <header>
+    <div class="logo">
+      <img src="./assets/idealfinder_logo.png" alt="Logo Ideal Finder" class="logo-img" />
+      <h1>Ideal Finder</h1>
+    </div>
+    <button id="theme-toggle" title="Alternar tema">🌙</button>
+  </header>
 
+  <nav>
+    <ul>
+      <li>
+        <a href="#">Games</a>
+        <ul class="submenu">
+          <li><a href="https://store.steampowered.com" target="_blank">Jogos Online</a></li>
+          <li><a href="#" onclick="loadCategory('games')">Itens de Games</a></li>
+        </ul>
+      </li>
+      <li><a href="#" onclick="loadCategory('casa')">Itens de Casa</a></li>
+      <li><a href="#" onclick="loadCategory('moveis')">Móveis</a></li>
+      <li><a href="#" onclick="loadCategory('eletronicos')">Eletrônicos</a></li>
+      <li><a href="#" onclick="loadCategory('descontos')">Descontos</a></li>
+    </ul>
+  </nav>
 
-<nav>
-<ul>
-<li><a href="#">Games</a>
-<ul class="submenu">
-<li><a href="https://store.steampowered.com" target="_blank">Jogos Online</a></li>
-<li><a href="#" onclick="loadCategory('games')">Itens de Games</a></li>
-</ul>
-</li>
-<li><a href="#" onclick="loadCategory('casa')">Itens de Casa</a></li>
-<li><a href="#" onclick="loadCategory('moveis')">Móveis</a></li>
-<li><a href="#" onclick="loadCategory('eletronicos')">Eletrônicos</a></li>
-<li><a href="#" onclick="loadCategory('descontos')">Descontos</a></li>
-</ul>
-</nav>
+  <main>
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Encontre o que procura — do jeito ideal." 
+        aria-label="Campo de busca"
+      />
+      <button id="search-btn">Buscar</button>
+    </div>
 
+    <section id="results" class="results"></section>
+  </main>
 
-<main>
-<div class="search-container">
-<input type="text" id="search-input" placeholder="Encontre o que procura — do jeito ideal." />
-<button id="search-btn">Buscar</button>
-</div>
+  <footer>
+    <p>© 2025 Ideal Finder — Desenvolvido por Damasio</p>
+  </footer>
 
-
-<section id="results" class="results"></section>
-</main>
-
-
-<footer>
-<p>© 2025 Ideal Finder — Desenvolvido por Damasio</p>
-</footer>
-
-
-<script src="script.js"></script>
+  <!-- Scripts -->
+  <script src="./script.js" defer></script>
 </body>
 </html>
